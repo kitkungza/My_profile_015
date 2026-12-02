@@ -12,6 +12,9 @@
     
     <!-- Three.js CDN for 3D Background Lighting & Particles -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Iconify Design Web Component -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
     
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -63,10 +66,12 @@
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#cost-estimator" class="nav-link">Estimator</a>
         <a href="#contact" class="nav-link">Contact</a>
+        <a href="register.html" class="nav-link nav-link-register" title="สมัครสมาชิก (Register)">สมัครสมาชิก</a>
       </nav>
       <div class="header-actions">
-        <button id="themeToggleBtn" class="icon-btn theme-toggle-btn" title="สลับโหมดมืด/สว่าง (Dark/Light Mode)" aria-label="Toggle Dark/Light Mode">🌙</button>
-        <button id="audioToggleBtn" class="icon-btn" title="Toggle Ambient Audio" aria-label="Toggle Audio">🔊</button>
+        <a href="register.html" class="btn-nav-register-mobile" title="สมัครสมาชิก (Register)">สมัครสมาชิก</a>
+        <button id="themeToggleBtn" class="icon-btn theme-toggle-btn" title="สลับโหมดมืด/สว่าง (Dark/Light Mode)" aria-label="Toggle Dark/Light Mode"><iconify-icon noobserver icon="lucide:moon" aria-hidden="true"></iconify-icon></button>
+        <button id="audioToggleBtn" class="icon-btn" title="Toggle Ambient Audio" aria-label="Toggle Audio"><iconify-icon noobserver icon="lucide:volume-2" aria-hidden="true"></iconify-icon></button>
         <a href="#contact" class="btn-nav-cta">Let's Talk ↗</a>
       </div>
     </header>
@@ -74,9 +79,9 @@
     <!-- Welcome Notification Banner (Personalized Welcome) -->
     <div id="welcome-banner" class="welcome-banner">
       <div class="welcome-container">
-        <span class="welcome-icon">👋</span>
+        <span class="welcome-icon"><iconify-icon noobserver icon="lucide:hand" aria-hidden="true"></iconify-icon></span>
         <span id="welcomeMessage" class="welcome-text">ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio</span>
-        <button id="changeNameBtn" class="btn-change-name" title="เปลี่ยนชื่อผู้เข้าชม">เปลี่ยนชื่อ ✎</button>
+        <button id="changeNameBtn" class="btn-change-name" title="เปลี่ยนชื่อผู้เข้าชม">เปลี่ยนชื่อ <iconify-icon noobserver icon="lucide:pencil" aria-hidden="true"></iconify-icon></button>
       </div>
     </div>
 
@@ -110,7 +115,7 @@
           <div class="hero-cta-group">
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary">ดูผลงานของผม ↓</a>
-              <button id="heroGreetingTrigger" class="btn btn-secondary">ทักทาย ✨</button>
+              <button id="heroGreetingTrigger" class="btn btn-secondary">ทักทาย <iconify-icon noobserver icon="lucide:sparkles" aria-hidden="true"></iconify-icon></button>
             </div>
             <div class="hero-tag location-tag">
               <span class="pulse-dot"></span> THAILAND · ปวช.2 IT 
@@ -169,7 +174,7 @@
       <div class="dock-controls">
         <button id="swarmTourBtn" class="dock-btn active" title="Touring mode">Touring</button>
         <button id="swarmSpeedBtn" class="dock-btn" title="Cycle speed">1x</button>
-        <button id="swarmSoundBtn" class="dock-btn" title="Toggle click audio">🔊</button>
+        <button id="swarmSoundBtn" class="dock-btn" title="Toggle click audio"><iconify-icon noobserver icon="lucide:volume-2" aria-hidden="true"></iconify-icon></button>
         <button id="swarmToggleBtn" class="dock-btn btn-pause" title="Pause simulation">Esc to Pause</button>
         <button id="swarmReplayBtn" class="dock-btn btn-replay" title="Replay AI Assembly" style="display: none;">Replay ↺</button>
       </div>
@@ -224,7 +229,7 @@
               </div>
 
               <div class="greeting-interaction">
-                <button id="greetingBtn" class="btn btn-greeting">ทักทาย ✨</button>
+                <button id="greetingBtn" class="btn btn-greeting">ทักทาย <iconify-icon noobserver icon="lucide:sparkles" aria-hidden="true"></iconify-icon></button>
                 <p id="greetingmassege" class="greeting-message">ยินดีต้อนรับสู่พอร์ตโฟลิโอของผมครับ</p>
               </div>
             </div>
@@ -343,13 +348,13 @@
           <!-- Project Filter Buttons (ระบบกรองผลงานตามหมวดหมู่) -->
           <div class="project-filter-bar" role="tablist" aria-label="หมวดหมู่ผลงาน">
             <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-              <span class="filter-icon">📂</span> ทั้งหมด (All)
+              <span class="filter-icon"><iconify-icon noobserver icon="lucide:layout-grid" aria-hidden="true"></iconify-icon></span> ทั้งหมด (All)
             </button>
             <button class="filter-btn" data-filter="iot" role="tab" aria-selected="false">
-              <span class="filter-icon">⚡</span> IoT &amp; Hardware
+              <span class="filter-icon"><iconify-icon noobserver icon="lucide:cpu" aria-hidden="true"></iconify-icon></span> IoT &amp; Hardware
             </button>
             <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">
-              <span class="filter-icon">💻</span> Web Application
+              <span class="filter-icon"><iconify-icon noobserver icon="lucide:globe" aria-hidden="true"></iconify-icon></span> Web Application
             </button>
           </div>
         </div>
@@ -387,7 +392,7 @@
             <div class="dial-copy-controls copy-block">
               <button type="button" class="btn btn-primary btn-project-detail btn-dial-inspect" id="projectsDialInspectBtn" data-project="smartfarm">
                 <span>ดูรายละเอียด</span>
-                <span class="btn-icon">🔍</span>
+                <span class="btn-icon"><iconify-icon noobserver icon="lucide:search" aria-hidden="true"></iconify-icon></span>
               </button>
               <a href="https://it-academy-online.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-visit" id="projectsDialVisitLink" style="display: none;">
                 <span>เข้าชมจริง</span>
@@ -466,7 +471,7 @@
                       <span class="casing-led active"></span>
                     </div>
                     <div class="casing-center">
-                      <div class="casing-icon">🌱</div>
+                      <div class="casing-icon"><iconify-icon noobserver icon="lucide:sprout" aria-hidden="true"></iconify-icon></div>
                       <div class="casing-title">SMART FARM CONTROLLER</div>
                       <div class="casing-sub">ENCLOSED IOT UNIT · IP65 WEATHERPROOF</div>
                     </div>
@@ -503,7 +508,7 @@ void loop() {
                 </div>
                 <!-- Spotlight Lens Reticle Overlay -->
                 <div class="xray-lens" aria-hidden="true"></div>
-                <div class="xray-hint-label">⚡ MOVE CURSOR TO X-RAY HARDWARE</div>
+                <div class="xray-hint-label"><iconify-icon noobserver icon="lucide:zap" aria-hidden="true"></iconify-icon> MOVE CURSOR TO X-RAY HARDWARE</div>
               </div>
 
               <p class="project-description">
@@ -518,7 +523,7 @@ void loop() {
               <div class="project-card-actions">
                 <button class="btn-project-detail" data-project="smartfarm" title="เปิดดูรายละเอียดเชิงลึก">
                   <span>ดูรายละเอียด</span>
-                  <span class="btn-icon">🔍</span>
+                  <span class="btn-icon"><iconify-icon noobserver icon="lucide:search" aria-hidden="true"></iconify-icon></span>
                 </button>
               </div>
             </article>
@@ -554,7 +559,7 @@ void loop() {
               <div class="project-card-actions">
                 <button class="btn-project-detail" data-project="itacademy" title="เปิดดูรายละเอียดเชิงลึก">
                   <span>ดูรายละเอียด</span>
-                  <span class="btn-icon">🔍</span>
+                  <span class="btn-icon"><iconify-icon noobserver icon="lucide:search" aria-hidden="true"></iconify-icon></span>
                 </button>
                 <a href="https://it-academy-online.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-visit">
                   <span>เข้าชมจริง</span>
@@ -588,7 +593,7 @@ void loop() {
               <div class="project-card-actions">
                 <button class="btn-project-detail" data-project="smartdetect" title="เปิดดูรายละเอียดเชิงลึก">
                   <span>ดูรายละเอียด</span>
-                  <span class="btn-icon">🔍</span>
+                  <span class="btn-icon"><iconify-icon noobserver icon="lucide:search" aria-hidden="true"></iconify-icon></span>
                 </button>
               </div>
             </article>
@@ -618,7 +623,7 @@ void loop() {
               <div class="project-card-actions">
                 <button class="btn-project-detail" data-project="bloompetal" title="เปิดดูรายละเอียดเชิงลึก">
                   <span>ดูรายละเอียด</span>
-                  <span class="btn-icon">🔍</span>
+                  <span class="btn-icon"><iconify-icon noobserver icon="lucide:search" aria-hidden="true"></iconify-icon></span>
                 </button>
               </div>
             </article>
@@ -739,7 +744,7 @@ void loop() {
                 <!-- Gauge 1: Soil Moisture -->
                 <div class="tele-gauge-box">
                   <div class="gauge-title-row">
-                    <span class="gauge-name">🌱 SOIL MOISTURE</span>
+                    <span class="gauge-name"><iconify-icon noobserver icon="lucide:sprout" aria-hidden="true"></iconify-icon> SOIL MOISTURE</span>
                     <span class="gauge-state optimal" id="gaugeMoistStatus">OPTIMAL</span>
                   </div>
                   <div class="gauge-num-row">
@@ -754,7 +759,7 @@ void loop() {
                 <!-- Gauge 2: Ambient Temp -->
                 <div class="tele-gauge-box">
                   <div class="gauge-title-row">
-                    <span class="gauge-name">🌡️ AMBIENT TEMP</span>
+                    <span class="gauge-name"><iconify-icon noobserver icon="lucide:thermometer" aria-hidden="true"></iconify-icon> AMBIENT TEMP</span>
                     <span class="gauge-state normal">NORMAL</span>
                   </div>
                   <div class="gauge-num-row">
@@ -769,7 +774,7 @@ void loop() {
                 <!-- Gauge 3: Latency & Link Quality -->
                 <div class="tele-gauge-box full-width">
                   <div class="gauge-title-row">
-                    <span class="gauge-name">📶 MQTT LATENCY BENCH</span>
+                    <span class="gauge-name"><iconify-icon noobserver icon="lucide:wifi" aria-hidden="true"></iconify-icon> MQTT LATENCY BENCH</span>
                     <span class="gauge-state optimal">LOW JITTER</span>
                   </div>
                   <div class="gauge-num-row">
@@ -779,7 +784,7 @@ void loop() {
                   </div>
                   <div class="bench-ping-action">
                     <button id="btnSensorPing" class="btn btn-primary btn-ping-action">
-                      <span>⚡ TEST SENSOR PING</span>
+                      <span><iconify-icon noobserver icon="lucide:zap" aria-hidden="true"></iconify-icon> TEST SENSOR PING</span>
                     </button>
                     <span class="telemetry-ack-badge" id="telemetryAckBadge">READY FOR SIGNAL</span>
                   </div>
@@ -809,7 +814,7 @@ void loop() {
             <div class="estimator-action-box">
               <button id="calcCostBtn" class="btn btn-primary btn-calc">
                 <span>คำนวณราคาประเมิน</span>
-                <span class="btn-icon">⚡</span>
+                <span class="btn-icon"><iconify-icon noobserver icon="lucide:calculator" aria-hidden="true"></iconify-icon></span>
               </button>
             </div>
           </div>
@@ -852,7 +857,7 @@ void loop() {
               </label>
               <div class="input-wrap">
                 <input type="text" id="contactName" name="name" class="form-control" placeholder="เช่น นายพงศกร เมืองประเทศ" required />
-                <span class="input-icon">👤</span>
+                <span class="input-icon"><iconify-icon noobserver icon="lucide:user" aria-hidden="true"></iconify-icon></span>
               </div>
               <span class="form-error" id="nameError" role="alert"></span>
             </div>
@@ -863,7 +868,7 @@ void loop() {
               </label>
               <div class="input-wrap">
                 <input type="email" id="contactEmail" name="email" class="form-control" placeholder="เช่น contact@example.com" required />
-                <span class="input-icon">✉️</span>
+                <span class="input-icon"><iconify-icon noobserver icon="lucide:mail" aria-hidden="true"></iconify-icon></span>
               </div>
               <span class="form-error" id="emailError" role="alert"></span>
             </div>
@@ -874,14 +879,14 @@ void loop() {
               </label>
               <div class="input-wrap">
                 <textarea id="contactMessage" name="message" rows="4" class="form-control" placeholder="พิมพ์รายละเอียดที่คุณต้องการติดต่อที่นี่..." required></textarea>
-                <span class="input-icon textarea-icon">💬</span>
+                <span class="input-icon textarea-icon"><iconify-icon noobserver icon="lucide:message-square" aria-hidden="true"></iconify-icon></span>
               </div>
               <span class="form-error" id="messageError" role="alert"></span>
             </div>
 
             <button type="submit" class="btn btn-primary btn-submit-contact">
               <span>ส่งข้อความติดต่อ</span>
-              <span class="btn-icon">🚀</span>
+              <span class="btn-icon"><iconify-icon noobserver icon="lucide:send" aria-hidden="true"></iconify-icon></span>
             </button>
 
             <!-- Status Alert Box -->
@@ -906,6 +911,7 @@ void loop() {
           <a href="#projects" class="ftr-link">PROJECTS</a>
           <a href="#cost-estimator" class="ftr-link">ESTIMATOR</a>
           <a href="#contact" class="ftr-link">CONTACT</a>
+          <a href="register.html" class="ftr-link">REGISTER</a>
         </div>
       </div>
     </footer>
@@ -926,7 +932,7 @@ void loop() {
           <div class="modal-turntable" id="modalTurntable" aria-label="3D visual turntable">
             <div class="turntable-halo"></div>
             <div class="turntable-stage-3d" id="turntableStage3D">
-              <div class="modal-turntable-visual" id="modalTurntableVisual">⚡</div>
+              <div class="modal-turntable-visual" id="modalTurntableVisual"><iconify-icon noobserver icon="lucide:cpu" aria-hidden="true"></iconify-icon></div>
               <!-- Hardware Pinout Hotspots (Aperture Row & Lithos Inspired) -->
               <div class="turntable-hotspots-layer" id="turntableHotspotsLayer">
                 <button type="button" class="pinout-hotspot" data-pin="GPIO 21" data-label="I2C SDA" data-desc="สายข้อมูล I2C Data ส่งคำสั่งสู่จอแสดงผล OLED 0.96 นิ้ว (400kHz Fast Mode)" style="top: 20%; left: 16%;">

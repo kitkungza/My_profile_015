@@ -603,7 +603,7 @@ function checkBuildCompletion() {
       statusDot.classList.add('completed');
     }
     if (agentCountEl) {
-      agentCountEl.textContent = 'All layers compiled ✨';
+      agentCountEl.textContent = 'All layers compiled';
     }
     if (replayBtn) {
       replayBtn.style.display = 'inline-flex';
@@ -886,12 +886,17 @@ let greetingIndex = 0;
 let typingTimer = null;
 
 const devGreetings = [
-  'สวัสดีครับ! ยินดีที่ได้รู้จักครับ ✨💻',
-  'ขอบคุณที่แวะมาชมพอร์ตโฟลิโอของผมนะครับ 🚀🔥',
-  'กำลังมองหานักพัฒนาเว็บและระบบ IoT อยู่ใช่ไหมครับ? ⚡🌟',
-  'อยากเก่ง ก็ต้องลงมือทำ! มาสร้างโปรเจกต์เจ๋งๆ กันครับ 💖✨',
-  'ระบบ Smart Farm ESP32 และ IT Academy พร้อมต่อยอดครับ 🌿🤖'
+  'สวัสดีครับ! ยินดีที่ได้รู้จักครับ',
+  'ขอบคุณที่แวะมาชมพอร์ตโฟลิโอของผมนะครับ',
+  'กำลังมองหานักพัฒนาเว็บและระบบ IoT อยู่ใช่ไหมครับ?',
+  'อยากเก่ง ก็ต้องลงมือทำ! มาสร้างโปรเจกต์เจ๋งๆ กันครับ',
+  'ระบบ Smart Farm ESP32 และ IT Academy พร้อมต่อยอดครับ'
 ];
+
+function renderIconify(iconName, extraClass = '') {
+  const cls = extraClass ? ` class="${extraClass}"` : '';
+  return `<iconify-icon icon="${iconName}"${cls} noobserver aria-hidden="true"></iconify-icon>`;
+}
 
 function playChimeSound(freq = 587.33, duration = 0.28) {
   if (audioMuted) return;
@@ -929,7 +934,7 @@ function playChimeSound(freq = 587.33, duration = 0.28) {
 
 function createSparkles(x, y) {
   const count = 24;
-  const symbols = ['✨', '💻', '🚀', '⚡', '🌟', '🔥', '💫'];
+  const symbols = ['lucide:sparkles', 'lucide:code-2', 'lucide:rocket', 'lucide:zap', 'lucide:star', 'lucide:cpu'];
   const colors = ['#e11d48', '#38bdf8', '#c084fc', '#fef08a', '#ffffff', '#4ade80'];
 
   for (let i = 0; i < count; i++) {
@@ -937,8 +942,9 @@ function createSparkles(x, y) {
     p.className = 'sparkle-particle';
 
     if (Math.random() > 0.4) {
-      p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      p.innerHTML = renderIconify(symbols[Math.floor(Math.random() * symbols.length)]);
       p.style.fontSize = `${Math.random() * 12 + 14}px`;
+      p.style.color = colors[Math.floor(Math.random() * colors.length)];
     } else {
       const size = Math.random() * 8 + 4;
       p.style.width = `${size}px`;
@@ -1009,9 +1015,9 @@ function initInteractions() {
 
   const toggleAudio = () => {
     audioMuted = !audioMuted;
-    const icon = audioMuted ? '🔇' : '🔊';
-    if (audioToggleBtn) audioToggleBtn.textContent = icon;
-    if (swarmSoundBtn) swarmSoundBtn.textContent = icon;
+    const iconHtml = renderIconify(audioMuted ? 'lucide:volume-x' : 'lucide:volume-2');
+    if (audioToggleBtn) audioToggleBtn.innerHTML = iconHtml;
+    if (swarmSoundBtn) swarmSoundBtn.innerHTML = iconHtml;
   };
 
   if (audioToggleBtn) audioToggleBtn.addEventListener('click', toggleAudio);
@@ -1036,6 +1042,7 @@ function bootApplication() {
   initProjectFilter();
   initProjectModal();
   initContactForm();
+  initRegisterForm();
   // Editorial Renovation Engine (Aperture Row, Embers & Lithos)
   initSmoothScrollReveals();
   initHeaderScrollEffect();
@@ -1209,16 +1216,16 @@ function initThemeToggle() {
   const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
   if (savedTheme === 'light') {
     document.body.classList.add('light-mode');
-    themeBtn.textContent = '☀️';
+    themeBtn.innerHTML = renderIconify('lucide:sun');
   } else {
     document.body.classList.remove('light-mode');
-    themeBtn.textContent = '🌙';
+    themeBtn.innerHTML = renderIconify('lucide:moon');
   }
 
   themeBtn.addEventListener('click', () => {
     document.body.classList.toggle('light-mode');
     const isLight = document.body.classList.contains('light-mode');
-    themeBtn.textContent = isLight ? '☀️' : '🌙';
+    themeBtn.innerHTML = renderIconify(isLight ? 'lucide:sun' : 'lucide:moon');
     localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
 
     // เล่นเสียง Effect ตอบสนองการกดปุ่ม
@@ -1525,7 +1532,7 @@ function initContactForm() {
     // จำลองการส่งข้อมูลสำเร็จ และแสดงข้อความแจ้งเตือน
     if (statusBox) {
       statusBox.className = 'contact-status-box success';
-      statusBox.innerHTML = `<strong>✅ ส่งข้อความสำเร็จ!</strong> ขอบคุณคุณ <strong>${nameVal}</strong> ทางเราได้รับข้อความของคุณเรียบร้อยแล้ว และจะติดต่อกลับไปยัง <em>${emailVal}</em> โดยเร็ว (จำลองการทำงานโดยไม่จำเป็นต้องส่งอีเมลจริง)`;
+      statusBox.innerHTML = `<strong>${renderIconify('lucide:check-circle-2', 'status-icon')} ส่งข้อความสำเร็จ!</strong> ขอบคุณคุณ <strong>${nameVal}</strong> ทางเราได้รับข้อความของคุณเรียบร้อยแล้ว และจะติดต่อกลับไปยัง <em>${emailVal}</em> โดยเร็ว (จำลองการทำงานโดยไม่จำเป็นต้องส่งอีเมลจริง)`;
       statusBox.style.display = 'block';
     }
 
@@ -1535,6 +1542,123 @@ function initContactForm() {
     // เล่นเสียงยืนยันความสำเร็จ
     if (typeof playChimeSound === 'function') {
       playChimeSound(880, 0.3); // High frequency success chime
+    }
+  });
+}
+
+/**
+ * 05. Member Registration Form (งานที่ 12 เพิ่มเมนูสมัครสมาชิกด้วย HTML Form)
+ * - ทำงานร่วมกับการตรวจสอบความถูกต้องแบบ HTML5 (required, email, minlength, pattern)
+ * - รองรับปุ่มแสดง/ซ่อนรหัสผ่าน, ปุ่มล้างข้อมูล (reset) และแสดงสรุปผลการสมัครสมาชิก
+ */
+function initRegisterForm() {
+  const form = document.getElementById('registerForm');
+  if (!form) return;
+
+  const passwordInput = document.getElementById('regPassword');
+  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+  const statusBox = document.getElementById('registerStatus');
+  const submitBtn = document.getElementById('registerSubmitBtn');
+
+  const escapeHtml = (value) => String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const formatThaiDate = (isoDate) => {
+    if (!isoDate) return '-';
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  };
+
+  if (togglePasswordBtn && passwordInput) {
+    togglePasswordBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePasswordBtn.innerHTML = renderIconify(isHidden ? 'lucide:eye-off' : 'lucide:eye');
+      togglePasswordBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const fullName = document.getElementById('regFullName')?.value.trim() || '';
+    const email = document.getElementById('regEmail')?.value.trim() || '';
+    const phone = document.getElementById('regPhone')?.value.trim() || '';
+    const birthdate = document.getElementById('regBirthdate')?.value || '';
+    const education = document.getElementById('regEducation')?.value || '-';
+    const gender = form.querySelector('input[name="gender"]:checked')?.value || '-';
+    const hobbies = Array.from(form.querySelectorAll('input[name="hobbies"]:checked'))
+      .map(el => el.value);
+    const hobbiesText = hobbies.length ? hobbies.join(', ') : 'ไม่ได้ระบุ';
+
+    if (statusBox) {
+      statusBox.className = 'register-status-box success';
+      statusBox.innerHTML = `
+        <div class="register-status-title">${renderIconify('lucide:check-circle-2', 'status-icon')} สมัครสมาชิกสำเร็จ!</div>
+        <p>ยินดีต้อนรับคุณ <strong>${escapeHtml(fullName)}</strong> เข้าสู่ระบบสมาชิกของ Pongsakorn Portfolio เรียบร้อยแล้ว</p>
+        <div class="register-summary-grid">
+          <div class="register-summary-item">
+            <span class="register-summary-label">ชื่อ-นามสกุล</span>
+            <span class="register-summary-value">${escapeHtml(fullName)}</span>
+          </div>
+          <div class="register-summary-item">
+            <span class="register-summary-label">อีเมล</span>
+            <span class="register-summary-value">${escapeHtml(email)}</span>
+          </div>
+          <div class="register-summary-item">
+            <span class="register-summary-label">เบอร์โทรศัพท์</span>
+            <span class="register-summary-value">${escapeHtml(phone)}</span>
+          </div>
+          <div class="register-summary-item">
+            <span class="register-summary-label">วันเดือนปีเกิด</span>
+            <span class="register-summary-value">${escapeHtml(formatThaiDate(birthdate))}</span>
+          </div>
+          <div class="register-summary-item">
+            <span class="register-summary-label">เพศ</span>
+            <span class="register-summary-value">${escapeHtml(gender)}</span>
+          </div>
+          <div class="register-summary-item">
+            <span class="register-summary-label">ระดับการศึกษา</span>
+            <span class="register-summary-value">${escapeHtml(education)}</span>
+          </div>
+          <div class="register-summary-item" style="grid-column: 1 / -1;">
+            <span class="register-summary-label">งานอดิเรก</span>
+            <span class="register-summary-value">${escapeHtml(hobbiesText)}</span>
+          </div>
+        </div>
+      `;
+      statusBox.style.display = 'block';
+      statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    if (typeof playChimeSound === 'function') {
+      playChimeSound(880, 0.3);
+    }
+
+    if (typeof createSparkles === 'function' && submitBtn) {
+      const rect = submitBtn.getBoundingClientRect();
+      createSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+  });
+
+  form.addEventListener('reset', () => {
+    if (statusBox) {
+      statusBox.style.display = 'none';
+      statusBox.className = 'register-status-box';
+      statusBox.innerHTML = '';
+    }
+    if (passwordInput && togglePasswordBtn) {
+      passwordInput.type = 'password';
+      togglePasswordBtn.innerHTML = renderIconify('lucide:eye');
+      togglePasswordBtn.setAttribute('aria-pressed', 'false');
+    }
+    if (typeof playChimeSound === 'function') {
+      playChimeSound(440, 0.15);
     }
   });
 }
@@ -1883,7 +2007,7 @@ function initTactileAudio() {
   if (audioBtn) {
     audioBtn.addEventListener('click', () => {
       audioEnabled = !audioEnabled;
-      audioBtn.textContent = audioEnabled ? '🔊' : '🔇';
+      audioBtn.innerHTML = renderIconify(audioEnabled ? 'lucide:volume-2' : 'lucide:volume-x');
       audioBtn.title = audioEnabled ? 'Mute Audio' : 'Unmute Audio';
       if (audioEnabled) {
         getAudioContext();
@@ -2165,8 +2289,8 @@ function initCardHologramPhysics() {
  */
 function initSparkBurstEngine() {
   window.addEventListener('click', (e) => {
-    // Only spawn if click wasn't on interactive inputs
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    // Only spawn if click wasn't on interactive inputs or form controls
+    if (e.target.closest('input, textarea, select, label, option')) return;
 
     for (let i = 0; i < 8; i++) {
       const spark = document.createElement('div');
@@ -2912,6 +3036,10 @@ class ApertureDialStage {
     }
 
     window.addEventListener('resize', () => this.recalcLayout(), { passive: true });
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => this.recalcLayout());
+      ro.observe(this.stage);
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         this.rebuildTextCaches();
@@ -2921,28 +3049,31 @@ class ApertureDialStage {
   }
 
   measureArcText(text, radius, font, letterSpacingPx) {
+    const safeR = Math.max(80, radius);
     this.ringCtx.font = font;
     const glyphs = [];
     let accAngle = 0;
     for (let i = 0; i < text.length; i++) {
       const ch = text[i];
       const w = this.ringCtx.measureText(ch).width;
-      glyphs.push({ ch, angle: accAngle + (w * 0.5) / radius });
-      accAngle += (w + letterSpacingPx) / radius;
+      glyphs.push({ ch, angle: accAngle + (w * 0.5) / safeR });
+      accAngle += (w + letterSpacingPx) / safeR;
     }
     return { font, glyphs, totalAngle: Math.max(accAngle, 0.01) };
   }
 
   rebuildTextCaches() {
-    const fs1 = Math.max(11.5, this.G.W * 0.0112);
-    this.textCache1 = this.measureArcText(this.band1Text, this.G.R - 52, `600 ${fs1.toFixed(1)}px "Barlow Condensed", sans-serif`, fs1 * 0.42);
-    const fs2 = Math.max(10, this.G.W * 0.0095);
-    this.textCache2 = this.measureArcText(this.band2Text, this.G.R - 86, `600 ${fs2.toFixed(1)}px "Space Grotesk", monospace`, fs2 * 0.24);
+    const fs1 = Math.max(10.5, this.G.W * 0.0112);
+    this.textCache1 = this.measureArcText(this.band1Text, Math.max(120, this.G.R - 52), `600 ${fs1.toFixed(1)}px "Barlow Condensed", sans-serif`, fs1 * 0.42);
+    const fs2 = Math.max(9.5, this.G.W * 0.0095);
+    this.textCache2 = this.measureArcText(this.band2Text, Math.max(90, this.G.R - 86), `600 ${fs2.toFixed(1)}px "Space Grotesk", monospace`, fs2 * 0.24);
   }
 
   recalcLayout() {
-    const W = this.stage.clientWidth || window.innerWidth;
-    const H = this.stage.clientHeight || 580;
+    const rawW = this.stage.clientWidth || window.innerWidth;
+    const rawH = this.stage.clientHeight || 580;
+    const W = Math.max(260, rawW);
+    const H = Math.max(360, rawH);
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     this.G.W = W;
@@ -2958,11 +3089,11 @@ class ApertureDialStage {
       this.G.IH = this.G.IW * 0.672;
       this.G.DELTA = (0.40 * W) / this.G.RI;
     } else {
-      this.G.R = 1.48 * W;
+      this.G.R = Math.max(380, 1.48 * W);
       this.G.CX = 0.5 * W;
-      this.G.CY = 0.52 * H + this.G.R;
-      this.G.RI = this.G.R - 0.19 * H;
-      this.G.IW = Math.min(280, 0.64 * W);
+      this.G.CY = 0.54 * H + this.G.R;
+      this.G.RI = this.G.R - 0.18 * H;
+      this.G.IW = Math.min(265, 0.62 * W);
       this.G.IH = this.G.IW * 0.672;
       this.G.DELTA = (0.85 * W) / this.G.RI;
     }
@@ -3047,15 +3178,16 @@ class ApertureDialStage {
     ctx.fillStyle = sweep;
     ctx.fillRect(0, 0, W, H);
 
+    const safeR = Math.max(40, R);
     ctx.strokeStyle = 'rgba(255,255,255,0.18)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(CX, CY, R - 0.75, a0, a1);
+    ctx.arc(CX, CY, Math.max(1, safeR - 0.75), a0, a1);
     ctx.stroke();
 
     ctx.strokeStyle = 'rgba(225, 29, 72, 0.22)';
     ctx.beginPath();
-    ctx.arc(CX, CY, R - 16, a0, a1);
+    ctx.arc(CX, CY, Math.max(1, safeR - 16), a0, a1);
     ctx.stroke();
     ctx.restore();
   }
@@ -4054,9 +4186,14 @@ class StrideProjectCarousel {
     this.stage.addEventListener('pointercancel', finishDrag);
 
     // Resize & IntersectionObserver
-    window.addEventListener('resize', () => {
-      this.stageW = this.stage.clientWidth || 960;
-    }, { passive: true });
+    const updateStageW = () => {
+      this.stageW = Math.max(260, this.stage.clientWidth || window.innerWidth || 960);
+    };
+    window.addEventListener('resize', updateStageW, { passive: true });
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(updateStageW);
+      ro.observe(this.stage);
+    }
 
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
@@ -4205,7 +4342,3 @@ if (document.readyState === 'loading') {
 } else {
   bootApplication();
 }
-
-
-
-

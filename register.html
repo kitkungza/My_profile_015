@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สมัครสมาชิก (Register) • PONGSAKORN Portfolio</title>
+
+    <!-- Google Fonts: Prompt, Bebas Neue, Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Three.js CDN for 3D Background Lighting & Particles -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Iconify Design Web Component -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- 1. Static SVG Fractal-Noise Grain Overlay -->
+    <svg class="grain" aria-hidden="true">
+      <filter id="grainNoise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grainNoise)" />
+    </svg>
+
+    <!-- 2. Interactive Spotlight Glow -->
+    <div class="spotlight-glow" id="spotlightGlow" aria-hidden="true"></div>
+
+    <!-- 3. Floating Interactive Cursor Pill -->
+    <div class="cursor-pill" id="cursorPill" aria-hidden="true">
+      <span class="cursor-dot"></span>
+      <span class="cursor-text" id="cursorPillText">REGISTER</span>
+    </div>
+
+    <!-- 4. Technical Glyphs Column -->
+    <div class="glyphs-column" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1.2" /><line x1="4" y1="5" x2="12" y2="5" stroke="currentColor" stroke-width="1.2" /></svg>
+      <svg viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,8 8,14 2,8" stroke="currentColor" stroke-width="1.2" /></svg>
+      <svg viewBox="0 0 16 16" fill="none"><line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.2" /><line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2" /></svg>
+      <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="1.35" /><circle cx="8" cy="3" r="1.25" /><circle cx="13" cy="8" r="1.25" /><circle cx="8" cy="13" r="1.25" /><circle cx="3" cy="8" r="1.25" /></svg>
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 Q8.6 7.4 14.5 8 Q8.6 8.6 8 14.5 Q7.4 8.6 1.5 8 Q7.4 7.4 8 1.5 Z" /></svg>
+      <svg viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,13 2,13" stroke="currentColor" stroke-width="1.2" /><line x1="5" y1="9.5" x2="11" y2="9.5" stroke="currentColor" stroke-width="1.2" /></svg>
+    </div>
+
+    <!-- Three.js Canvas Layer -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+      <div class="header-brand">
+        <a href="index.html" class="brand-logo">PONGSAKORN <span class="brand-dot">•</span></a>
+        <span class="brand-badge">IT &amp; IOT DEVELOPER</span>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#skills" class="nav-link">Skills</a>
+        <a href="index.html#projects" class="nav-link">Projects</a>
+        <a href="index.html#cost-estimator" class="nav-link">Estimator</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+        <a href="register.html" class="nav-link nav-link-register active" aria-current="page" title="สมัครสมาชิก (Register)">สมัครสมาชิก</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register.html" class="btn-nav-register-mobile active" aria-current="page" title="สมัครสมาชิก (Register)">สมัครสมาชิก</a>
+        <button id="themeToggleBtn" class="icon-btn theme-toggle-btn" title="สลับโหมดมืด/สว่าง (Dark/Light Mode)" aria-label="Toggle Dark/Light Mode"><iconify-icon noobserver icon="lucide:moon" aria-hidden="true"></iconify-icon></button>
+        <button id="audioToggleBtn" class="icon-btn" title="Toggle Ambient Audio" aria-label="Toggle Audio"><iconify-icon noobserver icon="lucide:volume-2" aria-hidden="true"></iconify-icon></button>
+        <a href="index.html" class="btn-nav-cta">← หน้าหลัก</a>
+      </div>
+    </header>
+
+    <!-- Main Content Flow -->
+    <main class="content-wrapper register-page-wrapper">
+      <a href="index.html" class="register-back-link">← กลับสู่หน้าหลัก Portfolio</a>
+
+      <section id="register" class="section-card register-section reveal">
+        <div class="section-header">
+          <span class="section-eyebrow">MEMBER REGISTRATION · WORK 12</span>
+          <h1 class="section-title">สมัครสมาชิก (Register)</h1>
+          <p class="section-subtitle">ลงทะเบียนเป็นสมาชิกชุมชนนักพัฒนา Web &amp; IoT ของ Pongsakorn เพื่อรับข่าวสารโปรเจกต์ใหม่และแลกเปลี่ยนความรู้ด้านเทคโนโลยี</p>
+        </div>
+
+        <div class="register-container">
+          <form id="registerForm" class="register-form" action="#" method="post">
+            <div class="reticle" aria-hidden="true">
+              <span class="ret-corner tl"></span>
+              <span class="ret-corner tr"></span>
+              <span class="ret-corner bl"></span>
+              <span class="ret-corner br"></span>
+            </div>
+
+            <div class="register-grid">
+              <!-- 1. ชื่อ-นามสกุล (text) -->
+              <div class="form-group">
+                <label for="regFullName" class="form-label">
+                  <span>ชื่อ-นามสกุล (Full Name)</span> <span class="required">*</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    id="regFullName"
+                    name="fullname"
+                    class="form-control"
+                    placeholder="เช่น นายพงศกร เมืองประเทศ"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="input-icon"><iconify-icon noobserver icon="lucide:user" aria-hidden="true"></iconify-icon></span>
+                </div>
+              </div>
+
+              <!-- 2. อีเมล (email) -->
+              <div class="form-group">
+                <label for="regEmail" class="form-label">
+                  <span>อีเมล (Email)</span> <span class="required">*</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    type="email"
+                    id="regEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="เช่น example@email.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="input-icon"><iconify-icon noobserver icon="lucide:mail" aria-hidden="true"></iconify-icon></span>
+                </div>
+              </div>
+
+              <!-- 3. รหัสผ่าน (password) -->
+              <div class="form-group">
+                <label for="regPassword" class="form-label">
+                  <span>รหัสผ่าน (Password)</span> <span class="required">*</span>
+                </label>
+                <div class="input-wrap input-wrap-password">
+                  <input
+                    type="password"
+                    id="regPassword"
+                    name="password"
+                    class="form-control"
+                    placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <span class="input-icon"><iconify-icon noobserver icon="lucide:lock" aria-hidden="true"></iconify-icon></span>
+                  <button
+                    type="button"
+                    id="togglePasswordBtn"
+                    class="btn-toggle-password"
+                    aria-label="แสดงหรือซ่อนรหัสผ่าน"
+                    aria-pressed="false"
+                    title="แสดง/ซ่อนรหัสผ่าน"
+                  ><iconify-icon noobserver icon="lucide:eye" aria-hidden="true"></iconify-icon></button>
+                </div>
+              </div>
+
+              <!-- 4. เบอร์โทรศัพท์ (tel) -->
+              <div class="form-group">
+                <label for="regPhone" class="form-label">
+                  <span>เบอร์โทรศัพท์ (Phone)</span> <span class="required">*</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    type="tel"
+                    id="regPhone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="เช่น 081-234-5678"
+                    pattern="[0-9\-\s]{9,15}"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="input-icon"><iconify-icon noobserver icon="lucide:phone" aria-hidden="true"></iconify-icon></span>
+                </div>
+              </div>
+
+              <!-- 5. วันเดือนปีเกิด (date) -->
+              <div class="form-group">
+                <label for="regBirthdate" class="form-label">
+                  <span>วันเดือนปีเกิด (Date of Birth)</span> <span class="required">*</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    type="date"
+                    id="regBirthdate"
+                    name="birthdate"
+                    class="form-control"
+                    required
+                  />
+                  <span class="input-icon"><iconify-icon noobserver icon="lucide:calendar" aria-hidden="true"></iconify-icon></span>
+                </div>
+              </div>
+
+              <!-- 6. ระดับการศึกษา (select และ option) -->
+              <div class="form-group">
+                <label for="regEducation" class="form-label">
+                  <span>ระดับการศึกษา (Education Level)</span> <span class="required">*</span>
+                </label>
+                <div class="input-wrap">
+                  <select id="regEducation" name="education" class="form-control form-select" required>
+                    <option value="" disabled selected>-- กรุณาเลือกระดับการศึกษา --</option>
+                    <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                    <option value="มัธยมศึกษาตอนปลาย">มัธยมศึกษาตอนปลาย</option>
+                    <option value="ปวช.">ปวช. (ประกาศนียบัตรวิชาชีพ)</option>
+                    <option value="ปวส.">ปวส. (ประกาศนียบัตรวิชาชีพชั้นสูง)</option>
+                    <option value="ปริญญาตรี">ปริญญาตรี</option>
+                    <option value="สูงกว่าปริญญาตรี">สูงกว่าปริญญาตรี</option>
+                  </select>
+                  <span class="input-icon"><iconify-icon noobserver icon="lucide:graduation-cap" aria-hidden="true"></iconify-icon></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. เพศ (radio) -->
+            <fieldset class="form-fieldset">
+              <legend class="form-label">เพศ (Gender) <span class="required">*</span></legend>
+              <div class="choice-grid choice-grid-3">
+                <label for="genderMale" class="choice-card">
+                  <input type="radio" id="genderMale" name="gender" value="ชาย" required />
+                  <span class="choice-text">ชาย</span>
+                </label>
+                <label for="genderFemale" class="choice-card">
+                  <input type="radio" id="genderFemale" name="gender" value="หญิง" />
+                  <span class="choice-text">หญิง</span>
+                </label>
+                <label for="genderOther" class="choice-card">
+                  <input type="radio" id="genderOther" name="gender" value="ไม่ระบุ" />
+                  <span class="choice-text">ไม่ระบุ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- 8. งานอดิเรก (checkbox) -->
+            <fieldset class="form-fieldset">
+              <legend class="form-label">
+                งานอดิเรก (Hobbies) <span class="label-hint">เลือกได้มากกว่า 1 รายการ</span>
+              </legend>
+              <div class="choice-grid choice-grid-hobbies">
+                <label for="hobbyCoding" class="choice-card">
+                  <input type="checkbox" id="hobbyCoding" name="hobbies" value="เขียนโปรแกรม" />
+                  <span class="choice-text"><iconify-icon noobserver icon="lucide:code-2" class="choice-icon" aria-hidden="true"></iconify-icon> เขียนโปรแกรม</span>
+                </label>
+                <label for="hobbyIoT" class="choice-card">
+                  <input type="checkbox" id="hobbyIoT" name="hobbies" value="พัฒนา IoT / อิเล็กทรอนิกส์" />
+                  <span class="choice-text"><iconify-icon noobserver icon="lucide:cpu" class="choice-icon" aria-hidden="true"></iconify-icon> พัฒนา IoT / อิเล็กทรอนิกส์</span>
+                </label>
+                <label for="hobbyGaming" class="choice-card">
+                  <input type="checkbox" id="hobbyGaming" name="hobbies" value="เล่นเกม" />
+                  <span class="choice-text"><iconify-icon noobserver icon="lucide:gamepad-2" class="choice-icon" aria-hidden="true"></iconify-icon> เล่นเกม</span>
+                </label>
+                <label for="hobbyReading" class="choice-card">
+                  <input type="checkbox" id="hobbyReading" name="hobbies" value="อ่านหนังสือ / เทคโนโลยี" />
+                  <span class="choice-text"><iconify-icon noobserver icon="lucide:book-open" class="choice-icon" aria-hidden="true"></iconify-icon> อ่านหนังสือ / เทคโนโลยี</span>
+                </label>
+                <label for="hobbyMusic" class="choice-card">
+                  <input type="checkbox" id="hobbyMusic" name="hobbies" value="ฟังเพลง / ดูหนัง" />
+                  <span class="choice-text"><iconify-icon noobserver icon="lucide:music" class="choice-icon" aria-hidden="true"></iconify-icon> ฟังเพลง / ดูหนัง</span>
+                </label>
+                <label for="hobbySport" class="choice-card">
+                  <input type="checkbox" id="hobbySport" name="hobbies" value="ออกกำลังกาย / กีฬา" />
+                  <span class="choice-text"><iconify-icon noobserver icon="lucide:dumbbell" class="choice-icon" aria-hidden="true"></iconify-icon> ออกกำลังกาย / กีฬา</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- ปุ่มสมัครสมาชิก (Submit) และปุ่มล้างข้อมูล (Reset) -->
+            <div class="register-form-actions">
+              <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-register-submit">
+                <span>สมัครสมาชิก</span>
+                <span class="btn-icon"><iconify-icon noobserver icon="lucide:user-plus" aria-hidden="true"></iconify-icon></span>
+              </button>
+              <button type="reset" id="registerResetBtn" class="btn btn-secondary btn-register-reset">
+                <span>ล้างข้อมูล</span>
+                <span class="btn-icon"><iconify-icon noobserver icon="lucide:rotate-ccw" aria-hidden="true"></iconify-icon></span>
+              </button>
+            </div>
+
+            <!-- Status Confirmation Summary Box -->
+            <div id="registerStatus" class="register-status-box" style="display: none;" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Giant Metallic Wordmark -->
+    <footer class="site-footer reveal">
+      <div class="ftr-wordmark" aria-hidden="true">PONGSAKORN</div>
+      <div class="footer-bar">
+        <div class="footer-copy-block">
+          <span class="footer-brand-tag">PONGSAKORN MUEANGPRATHETE</span>
+          <p class="footer-desc">&copy; 2026 นายพงศกร เมืองประเทศ (68219010015) · แผนกเทคโนโลยีสารสนเทศ IT 2</p>
+        </div>
+        <div class="footer-nav-links">
+          <a href="index.html" class="ftr-link">HOME</a>
+          <a href="index.html#about" class="ftr-link">ABOUT</a>
+          <a href="index.html#skills" class="ftr-link">SKILLS</a>
+          <a href="index.html#projects" class="ftr-link">PROJECTS</a>
+          <a href="index.html#cost-estimator" class="ftr-link">ESTIMATOR</a>
+          <a href="index.html#contact" class="ftr-link">CONTACT</a>
+          <a href="register.html" class="ftr-link">REGISTER</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
