@@ -17,7 +17,6 @@
     <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
   </head>
   <body>
     <!-- 1. Static SVG Fractal-Noise Grain Overlay -->
@@ -106,11 +105,13 @@
                     name="fullname"
                     class="form-control"
                     placeholder="เช่น นายพงศกร เมืองประเทศ"
+                    maxlength="120"
                     autocomplete="name"
                     required
                   />
                   <span class="input-icon"><iconify-icon noobserver icon="lucide:user" aria-hidden="true"></iconify-icon></span>
                 </div>
+                <p class="field-error" id="errFullName" role="alert" aria-live="polite"></p>
               </div>
 
               <!-- 2. อีเมล (email) -->
@@ -130,6 +131,7 @@
                   />
                   <span class="input-icon"><iconify-icon noobserver icon="lucide:mail" aria-hidden="true"></iconify-icon></span>
                 </div>
+                <p class="field-error" id="errEmail" role="alert" aria-live="polite"></p>
               </div>
 
               <!-- 3. รหัสผ่าน (password) -->
@@ -143,8 +145,9 @@
                     id="regPassword"
                     name="password"
                     class="form-control"
-                    placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร"
-                    minlength="6"
+                    placeholder="ตั้งรหัสผ่านอย่างน้อย 8 ตัวอักษร"
+                    minlength="8"
+                    maxlength="72"
                     autocomplete="new-password"
                     required
                   />
@@ -158,6 +161,7 @@
                     title="แสดง/ซ่อนรหัสผ่าน"
                   ><iconify-icon noobserver icon="lucide:eye" aria-hidden="true"></iconify-icon></button>
                 </div>
+                <p class="field-error" id="errPassword" role="alert" aria-live="polite"></p>
               </div>
 
               <!-- 4. เบอร์โทรศัพท์ (tel) -->
@@ -178,6 +182,7 @@
                   />
                   <span class="input-icon"><iconify-icon noobserver icon="lucide:phone" aria-hidden="true"></iconify-icon></span>
                 </div>
+                <p class="field-error" id="errPhone" role="alert" aria-live="polite"></p>
               </div>
 
               <!-- 5. วันเดือนปีเกิด (date) -->
@@ -191,10 +196,12 @@
                     id="regBirthdate"
                     name="birthdate"
                     class="form-control"
+                    min="1900-01-01"
                     required
                   />
                   <span class="input-icon"><iconify-icon noobserver icon="lucide:calendar" aria-hidden="true"></iconify-icon></span>
                 </div>
+                <p class="field-error" id="errBirthdate" role="alert" aria-live="polite"></p>
               </div>
 
               <!-- 6. ระดับการศึกษา (select และ option) -->
@@ -214,11 +221,12 @@
                   </select>
                   <span class="input-icon"><iconify-icon noobserver icon="lucide:graduation-cap" aria-hidden="true"></iconify-icon></span>
                 </div>
+                <p class="field-error" id="errEducation" role="alert" aria-live="polite"></p>
               </div>
             </div>
 
             <!-- 7. เพศ (radio) -->
-            <fieldset class="form-fieldset">
+            <fieldset id="genderFieldset" class="form-fieldset">
               <legend class="form-label">เพศ (Gender) <span class="required">*</span></legend>
               <div class="choice-grid choice-grid-3">
                 <label for="genderMale" class="choice-card">
@@ -234,10 +242,11 @@
                   <span class="choice-text">ไม่ระบุ</span>
                 </label>
               </div>
+              <p class="field-error" id="errGender" role="alert" aria-live="polite"></p>
             </fieldset>
 
             <!-- 8. งานอดิเรก (checkbox) -->
-            <fieldset class="form-fieldset">
+            <fieldset id="hobbiesFieldset" class="form-fieldset">
               <legend class="form-label">
                 งานอดิเรก (Hobbies) <span class="label-hint">เลือกได้มากกว่า 1 รายการ</span>
               </legend>
@@ -267,6 +276,7 @@
                   <span class="choice-text"><iconify-icon noobserver icon="lucide:dumbbell" class="choice-icon" aria-hidden="true"></iconify-icon> ออกกำลังกาย / กีฬา</span>
                 </label>
               </div>
+              <p class="field-error" id="errHobbies" role="alert" aria-live="polite"></p>
             </fieldset>
 
             <!-- ปุ่มสมัครสมาชิก (Submit) และปุ่มล้างข้อมูล (Reset) -->
@@ -307,5 +317,11 @@
         </div>
       </div>
     </footer>
+
+    <!-- Supabase JS v2 CDN & App Scripts (เรียงลำดับโหลดให้ถูกต้องและไม่สร้าง Client ซ้ำ) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="script.js"></script>
+    <script src="register.js"></script>
   </body>
 </html>

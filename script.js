@@ -1547,120 +1547,17 @@ function initContactForm() {
 }
 
 /**
- * 05. Member Registration Form (งานที่ 12 เพิ่มเมนูสมัครสมาชิกด้วย HTML Form)
- * - ทำงานร่วมกับการตรวจสอบความถูกต้องแบบ HTML5 (required, email, minlength, pattern)
- * - รองรับปุ่มแสดง/ซ่อนรหัสผ่าน, ปุ่มล้างข้อมูล (reset) และแสดงสรุปผลการสมัครสมาชิก
+ * 05. Member Registration Form (งานที่ 12 & งานที่ 17 เชื่อมต่อ Supabase Auth)
+ * - ส่งต่อการจัดการฟอร์มสมัครสมาชิกและ Supabase Auth ไปยัง register.js
+ * - ป้องกันการผูกเหตุการณ์ submit ซ้ำซ้อน
  */
 function initRegisterForm() {
   const form = document.getElementById('registerForm');
   if (!form) return;
 
-  const passwordInput = document.getElementById('regPassword');
-  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-  const statusBox = document.getElementById('registerStatus');
-  const submitBtn = document.getElementById('registerSubmitBtn');
-
-  const escapeHtml = (value) => String(value || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-
-  const formatThaiDate = (isoDate) => {
-    if (!isoDate) return '-';
-    const parts = isoDate.split('-');
-    if (parts.length !== 3) return isoDate;
-    return `${parts[2]}/${parts[1]}/${parts[0]}`;
-  };
-
-  if (togglePasswordBtn && passwordInput) {
-    togglePasswordBtn.addEventListener('click', () => {
-      const isHidden = passwordInput.type === 'password';
-      passwordInput.type = isHidden ? 'text' : 'password';
-      togglePasswordBtn.innerHTML = renderIconify(isHidden ? 'lucide:eye-off' : 'lucide:eye');
-      togglePasswordBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
-    });
+  if (typeof window.initSupabaseRegisterForm === 'function') {
+    window.initSupabaseRegisterForm();
   }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const fullName = document.getElementById('regFullName')?.value.trim() || '';
-    const email = document.getElementById('regEmail')?.value.trim() || '';
-    const phone = document.getElementById('regPhone')?.value.trim() || '';
-    const birthdate = document.getElementById('regBirthdate')?.value || '';
-    const education = document.getElementById('regEducation')?.value || '-';
-    const gender = form.querySelector('input[name="gender"]:checked')?.value || '-';
-    const hobbies = Array.from(form.querySelectorAll('input[name="hobbies"]:checked'))
-      .map(el => el.value);
-    const hobbiesText = hobbies.length ? hobbies.join(', ') : 'ไม่ได้ระบุ';
-
-    if (statusBox) {
-      statusBox.className = 'register-status-box success';
-      statusBox.innerHTML = `
-        <div class="register-status-title">${renderIconify('lucide:check-circle-2', 'status-icon')} สมัครสมาชิกสำเร็จ!</div>
-        <p>ยินดีต้อนรับคุณ <strong>${escapeHtml(fullName)}</strong> เข้าสู่ระบบสมาชิกของ Pongsakorn Portfolio เรียบร้อยแล้ว</p>
-        <div class="register-summary-grid">
-          <div class="register-summary-item">
-            <span class="register-summary-label">ชื่อ-นามสกุล</span>
-            <span class="register-summary-value">${escapeHtml(fullName)}</span>
-          </div>
-          <div class="register-summary-item">
-            <span class="register-summary-label">อีเมล</span>
-            <span class="register-summary-value">${escapeHtml(email)}</span>
-          </div>
-          <div class="register-summary-item">
-            <span class="register-summary-label">เบอร์โทรศัพท์</span>
-            <span class="register-summary-value">${escapeHtml(phone)}</span>
-          </div>
-          <div class="register-summary-item">
-            <span class="register-summary-label">วันเดือนปีเกิด</span>
-            <span class="register-summary-value">${escapeHtml(formatThaiDate(birthdate))}</span>
-          </div>
-          <div class="register-summary-item">
-            <span class="register-summary-label">เพศ</span>
-            <span class="register-summary-value">${escapeHtml(gender)}</span>
-          </div>
-          <div class="register-summary-item">
-            <span class="register-summary-label">ระดับการศึกษา</span>
-            <span class="register-summary-value">${escapeHtml(education)}</span>
-          </div>
-          <div class="register-summary-item" style="grid-column: 1 / -1;">
-            <span class="register-summary-label">งานอดิเรก</span>
-            <span class="register-summary-value">${escapeHtml(hobbiesText)}</span>
-          </div>
-        </div>
-      `;
-      statusBox.style.display = 'block';
-      statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    if (typeof playChimeSound === 'function') {
-      playChimeSound(880, 0.3);
-    }
-
-    if (typeof createSparkles === 'function' && submitBtn) {
-      const rect = submitBtn.getBoundingClientRect();
-      createSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    }
-  });
-
-  form.addEventListener('reset', () => {
-    if (statusBox) {
-      statusBox.style.display = 'none';
-      statusBox.className = 'register-status-box';
-      statusBox.innerHTML = '';
-    }
-    if (passwordInput && togglePasswordBtn) {
-      passwordInput.type = 'password';
-      togglePasswordBtn.innerHTML = renderIconify('lucide:eye');
-      togglePasswordBtn.setAttribute('aria-pressed', 'false');
-    }
-    if (typeof playChimeSound === 'function') {
-      playChimeSound(440, 0.15);
-    }
-  });
 }
 
 
