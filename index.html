@@ -69,6 +69,15 @@
       </nav>
       <div class="header-actions">
         <a href="register.html" class="btn-nav-register-mobile" title="สมัครสมาชิก (Register)">สมัครสมาชิก</a>
+        <div id="headerAuthPill" class="header-user-pill" style="display: none;" aria-live="polite">
+          <img id="headerUserAvatar" class="header-user-avatar" alt="" style="display: none;" referrerpolicy="no-referrer" />
+          <span id="headerUserInitial" class="header-user-initial" aria-hidden="true">U</span>
+          <span id="headerUserName" class="header-user-name"></span>
+          <button type="button" id="headerLogoutBtn" class="btn-header-logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <iconify-icon noobserver icon="lucide:log-out" aria-hidden="true"></iconify-icon>
+            <span>ออก</span>
+          </button>
+        </div>
         <button id="themeToggleBtn" class="icon-btn theme-toggle-btn" title="สลับโหมดมืด/สว่าง (Dark/Light Mode)" aria-label="Toggle Dark/Light Mode"><iconify-icon noobserver icon="lucide:moon" aria-hidden="true"></iconify-icon></button>
         <button id="audioToggleBtn" class="icon-btn" title="Toggle Ambient Audio" aria-label="Toggle Audio"><iconify-icon noobserver icon="lucide:volume-2" aria-hidden="true"></iconify-icon></button>
         <a href="#contact" class="btn-nav-cta">Let's Talk ↗</a>
@@ -1003,6 +1012,7 @@ void loop() {
     <!-- Supabase JS v2 CDN & App Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
+    <script src="auth-ui.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

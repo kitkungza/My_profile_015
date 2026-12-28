@@ -66,6 +66,15 @@
       </nav>
       <div class="header-actions">
         <a href="register.html" class="btn-nav-register-mobile active" aria-current="page" title="สมัครสมาชิก (Register)">สมัครสมาชิก</a>
+        <div id="headerAuthPill" class="header-user-pill" style="display: none;" aria-live="polite">
+          <img id="headerUserAvatar" class="header-user-avatar" alt="" style="display: none;" referrerpolicy="no-referrer" />
+          <span id="headerUserInitial" class="header-user-initial" aria-hidden="true">U</span>
+          <span id="headerUserName" class="header-user-name"></span>
+          <button type="button" id="headerLogoutBtn" class="btn-header-logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <iconify-icon noobserver icon="lucide:log-out" aria-hidden="true"></iconify-icon>
+            <span>ออก</span>
+          </button>
+        </div>
         <button id="themeToggleBtn" class="icon-btn theme-toggle-btn" title="สลับโหมดมืด/สว่าง (Dark/Light Mode)" aria-label="Toggle Dark/Light Mode"><iconify-icon noobserver icon="lucide:moon" aria-hidden="true"></iconify-icon></button>
         <button id="audioToggleBtn" class="icon-btn" title="Toggle Ambient Audio" aria-label="Toggle Audio"><iconify-icon noobserver icon="lucide:volume-2" aria-hidden="true"></iconify-icon></button>
         <a href="index.html" class="btn-nav-cta">← หน้าหลัก</a>
@@ -84,6 +93,26 @@
         </div>
 
         <div class="register-container">
+          <!-- Signed-In Account Card (แสดงเมื่อเข้าสู่ระบบแล้ว) -->
+          <div id="authAccountCard" class="auth-account-card" style="display: none;" role="status" aria-live="polite">
+            <div class="auth-account-identity">
+              <img id="accountUserAvatar" class="auth-account-avatar" alt="" style="display: none;" referrerpolicy="no-referrer" />
+              <span id="accountUserInitial" class="auth-account-initial" aria-hidden="true">U</span>
+              <div class="auth-account-meta">
+                <div class="auth-account-top">
+                  <strong id="accountUserName" class="auth-account-name"></strong>
+                  <span id="accountUserProvider" class="auth-provider-badge"></span>
+                </div>
+                <span id="accountUserEmail" class="auth-account-email"></span>
+                <span id="accountSyncNote" class="auth-account-sync"></span>
+              </div>
+            </div>
+            <button type="button" id="accountLogoutBtn" class="btn btn-secondary btn-account-logout">
+              <iconify-icon noobserver icon="lucide:log-out" aria-hidden="true"></iconify-icon>
+              <span>ออกจากระบบ</span>
+            </button>
+          </div>
+
           <form id="registerForm" class="register-form" action="#" method="post">
             <div class="reticle" aria-hidden="true">
               <span class="ret-corner tl"></span>
@@ -293,6 +322,23 @@
 
             <!-- Status Confirmation Summary Box -->
             <div id="registerStatus" class="register-status-box" style="display: none;" role="status" aria-live="polite"></div>
+
+            <!-- Google OAuth Login Block (ล่างสุดของฟอร์ม สไตล์คลีนแบบ GitHub) -->
+            <div id="googleAuthBlock" class="auth-oauth-block auth-oauth-bottom">
+              <div class="auth-divider" aria-hidden="true">
+                <span>หรือ</span>
+              </div>
+              <button type="button" id="googleLoginBtn" class="btn-google-oauth">
+                <svg class="google-logo-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+                  <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.94 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
+                </svg>
+                <span class="google-btn-text">Continue with Google</span>
+              </button>
+              <div id="oauthStatus" class="oauth-status-box" style="display: none;" role="status" aria-live="polite"></div>
+            </div>
           </form>
         </div>
       </section>
@@ -321,6 +367,7 @@
     <!-- Supabase JS v2 CDN & App Scripts (เรียงลำดับโหลดให้ถูกต้องและไม่สร้าง Client ซ้ำ) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-client.js"></script>
+    <script src="auth-ui.js"></script>
     <script src="script.js"></script>
     <script src="register.js"></script>
   </body>
