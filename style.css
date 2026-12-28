@@ -4950,22 +4950,28 @@ body.light-mode .form-control:-webkit-autofill:focus {
   justify-content: center;
   gap: 10px;
   padding: 13px 20px;
-  border-radius: 10px;
-  border: 1px solid #d0d7de;
-  background: #f6f8fa;
-  color: #1f2328;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 17, 26, 0.85);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 0.96rem;
   font-weight: 500;
   cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-google-oauth:hover {
-  background: #ffffff;
-  border-color: #afb8c1;
+  background: rgba(26, 29, 44, 0.96);
+  border-color: rgba(244, 63, 94, 0.55);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(244, 63, 94, 0.18);
+}
+
+/* ซ่อนลิงก์สมัครสมาชิกเมื่อผู้ใช้เข้าสู่ระบบอยู่แล้ว (ต้องออกจากระบบก่อนจึงจะเข้า register.html ได้) */
+body.auth-logged-in .nav-link-register,
+body.auth-logged-in .btn-nav-register-mobile {
+  display: none;
 }
 
 .btn-google-oauth:disabled {
@@ -5286,15 +5292,16 @@ body.light-mode .btn-header-logout:hover {
 }
 
 body.light-mode .btn-google-oauth {
-  background: #ffffff;
+  background: #f8fafc;
   border-color: rgba(15, 23, 42, 0.16);
   color: #0f172a;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
 body.light-mode .btn-google-oauth:hover {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.28);
+  background: #ffffff;
+  border-color: rgba(225, 29, 72, 0.45);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
 }
 
 body.light-mode .auth-divider::before,

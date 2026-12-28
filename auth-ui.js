@@ -85,6 +85,24 @@
     }
   }
 
+  function isRegisterPage() {
+    if (document.getElementById('registerForm')) return true;
+    const path = String(window.location.pathname || '').toLowerCase();
+    return path.endsWith('/register.html') || path.endsWith('register.html');
+  }
+
+  function getProfilePageUrl() {
+    try {
+      return new URL('index.html', window.location.href).href;
+    } catch (_) {
+      return 'index.html';
+    }
+  }
+
+  function redirectToProfilePage() {
+    window.location.replace(getProfilePageUrl());
+  }
+
   function initAuthUi() {
     const client = window.supabaseClient;
     if (!client || !client.auth) return;
@@ -167,9 +185,19 @@
       const user = session?.user || null;
 
       if (!user) {
+        document.body.classList.remove('auth-logged-in');
         if (headerPill) headerPill.style.display = 'none';
         if (accountCard) accountCard.style.display = 'none';
         if (googleAuthBlock) googleAuthBlock.style.display = 'block';
+        return;
+      }
+
+      document.body.classList.add('auth-logged-in');
+
+      // หากผู้ใช้เข้าสู่ระบบแล้วและอยู่ที่หน้าสมัครสมาชิก ให้พาไปหน้าโปรไฟล์ทันที
+      // (ต้องออกจากระบบก่อนเท่านั้นจึงจะกลับมาหน้าสมัครสมาชิกได้)
+      if (isRegisterPage()) {
+        redirectToProfilePage();
         return;
       }
 
@@ -232,7 +260,7 @@
       setOAuthStatus('loading', 'กำลังพาไปยังหน้ายืนยันตัวตนของ Google กรุณารอสักครู่...');
 
       try {
-        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const redirectTo = getProfilePageUrl();
         const { error } = await client.auth.signInWithOAuth({
           provider: 'google',
           options: {
