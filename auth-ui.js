@@ -127,7 +127,6 @@
     const accountName = document.getElementById('accountUserName');
     const accountEmail = document.getElementById('accountUserEmail');
     const accountProvider = document.getElementById('accountUserProvider');
-    const accountSyncNote = document.getElementById('accountSyncNote');
     const accountLogoutBtn = document.getElementById('accountLogoutBtn');
 
     let isOAuthBusy = false;
@@ -224,11 +223,6 @@
         if (accountName) accountName.textContent = displayName;
         if (accountEmail) accountEmail.textContent = user.email || '-';
         if (accountProvider) accountProvider.textContent = `เข้าสู่ระบบด้วย ${providerLabel}`;
-        if (accountSyncNote) {
-          accountSyncNote.textContent = memberRow?.id
-            ? 'เชื่อมต่อและบันทึกข้อมูลสมาชิกในตาราง public.members เรียบร้อยแล้ว'
-            : 'เข้าสู่ระบบสำเร็จแล้ว';
-        }
         accountCard.style.display = 'flex';
       }
 

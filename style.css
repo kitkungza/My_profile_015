@@ -5108,12 +5108,6 @@ body.auth-logged-in .btn-nav-register-mobile {
   word-break: break-all;
 }
 
-.auth-account-sync {
-  font-size: 0.8rem;
-  color: #d1fae5;
-  opacity: 0.9;
-}
-
 .btn-account-logout {
   display: inline-flex;
   align-items: center;
@@ -5336,8 +5330,7 @@ body.light-mode .auth-account-name {
   color: #064e3b;
 }
 
-body.light-mode .auth-account-email,
-body.light-mode .auth-account-sync {
+body.light-mode .auth-account-email {
   color: #065f46;
 }
 
